@@ -1,8 +1,8 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/useAuth.js';
 
 // המסגרת המשותפת לכל הדפים: כותרת, ניווט, ואזור תוכן.
-export default function Layout({ children }) {
+export default function Layout() {
   const { logout } = useAuth();
 
   return (
@@ -23,7 +23,9 @@ export default function Layout({ children }) {
         </nav>
       </header>
 
-      <main className="app-main">{children}</main>
+      <main className="app-main">
+        <Outlet />
+      </main>
     </div>
   );
 }
