@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import FormField from '../components/FormField.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Spinner from '../components/Spinner.jsx';
@@ -6,7 +7,7 @@ import Toast from '../components/Toast.jsx';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import { courses as coursesApi } from '../services/index.js';
 
-const EMPTY_FORM = { name: '', description: '' };
+const EMPTY_FORM = { name: '', description: '', instructor: '', category: '', capacity: '' };
 
 // דף ניהול הקורסים — מחובר לשרת דרך services/index.js.
 // שלוש המצבים (§4): isLoading / error / courses.
@@ -76,24 +77,39 @@ export default function CoursesPage() {
       setError('יש למלא תיאור.');
       return;
     }
+    if (!form.instructor.trim()) {
+      setError('יש למלא שם מנחה.');
+      return;
+    }
+    if (!form.category.trim()) {
+      setError('יש למלא קטגוריה.');
+      return;
+    }
+    const capNum = Number(form.capacity);
+    if (!Number.isInteger(capNum) || capNum < 0) {
+      setError('קיבולת חייבת להיות מספר שלם אי-שלילי.');
+      return;
+    }
 
     try {
       setIsSaving(true);
 
+      const payload = {
+        name: form.name.trim(),
+        description: form.description.trim(),
+        instructor: form.instructor.trim(),
+        category: form.category.trim(),
+        capacity: capNum,
+      };
+
       if (editingId === null) {
         // POST — השרת מחזיר את הקורס שנשמר (כולל id סופי).
-        const saved = await coursesApi.create({
-          name: form.name.trim(),
-          description: form.description.trim(),
-        });
+        const saved = await coursesApi.create(payload);
         setCourses((prev) => [...prev, saved]);
         setToast(`הקורס "${saved.name}" נוסף בהצלחה.`);
       } else {
         // PATCH — רק השדות שהשתנו.
-        const updated = await coursesApi.update(editingId, {
-          name: form.name.trim(),
-          description: form.description.trim(),
-        });
+        const updated = await coursesApi.update(editingId, payload);
         setCourses((prev) => prev.map((c) => (c.id === editingId ? updated : c)));
         setToast(`הקורס "${updated.name}" עודכן.`);
       }
@@ -108,7 +124,13 @@ export default function CoursesPage() {
   }
 
   function handleEdit(course) {
-    setForm({ name: course.name, description: course.description });
+    setForm({
+      name: course.name,
+      description: course.description,
+      instructor: course.instructor,
+      category: course.category,
+      capacity: String(course.capacity),
+    });
     setEditingId(course.id);
     setError(null);
   }
@@ -159,6 +181,28 @@ export default function CoursesPage() {
           onChange={handleChange}
           required
         />
+        <FormField
+          label="מנחה"
+          name="instructor"
+          value={form.instructor}
+          onChange={handleChange}
+          required
+        />
+        <FormField
+          label="קטגוריה"
+          name="category"
+          value={form.category}
+          onChange={handleChange}
+          required
+        />
+        <FormField
+          label="קיבולת"
+          name="capacity"
+          type="number"
+          value={form.capacity}
+          onChange={handleChange}
+          required
+        />
 
         <div className="form-actions">
           <button type="submit" className="btn-primary" disabled={isSaving}>
@@ -184,6 +228,7 @@ export default function CoursesPage() {
               <tr>
                 <th>שם קורס</th>
                 <th>תיאור</th>
+                <th>פרטים</th>
                 <th>פעולות</th>
               </tr>
             </thead>
@@ -192,6 +237,9 @@ export default function CoursesPage() {
                 <tr key={c.id}>
                   <td>{c.name}</td>
                   <td>{c.description}</td>
+                  <td>
+                    <Link to={`/courses/${c.id}`} className="btn-secondary">פרטים</Link>
+                  </td>
                   <td className="row-actions">
                     <button type="button" className="btn-secondary" onClick={() => handleEdit(c)}>
                       עריכה

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 // דף 404 — מוצג בכתובת שאינה מוכרת.
 export default function NotFound() {

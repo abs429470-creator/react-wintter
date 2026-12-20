@@ -420,6 +420,83 @@ input {
   justify-content: center;
 }
 
+/* ─────────────── דף בית ─────────────── */
+
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+
+.home-intro p {
+  color: var(--text);
+}
+
+.home-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.home-highlight {
+  background: var(--earth-light);
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: var(--metal-shadow);
+}
+
+.home-highlight h3 {
+  color: var(--primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.home-highlight p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ─────────────── דף פרטי קורס ─────────────── */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.6rem 1.25rem;
+  background: var(--earth-light);
+  border: 1px solid var(--silver);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--metal-shadow);
+}
+
+.details-grid dt {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.details-grid dd.is-full {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.details-subtitle {
+  color: var(--primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.details-actions {
+  margin-top: 1.75rem;
+}
+
+.home-cta {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
 /* ─────────────── מסכים צרים ─────────────── */
 
 @media (max-width: 600px) {

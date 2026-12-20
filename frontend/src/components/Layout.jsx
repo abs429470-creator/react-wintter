@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet } from 'react-router';
 import { useAuth } from '../auth/useAuth.js';
 
 // המסגרת המשותפת לכל הדפים: כותרת, ניווט, ואזור תוכן.
@@ -11,6 +11,9 @@ export default function Layout() {
         <h1>ניהול סטודנטים וקורסים</h1>
 
         <nav className="app-nav">
+          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+            בית
+          </NavLink>
           <NavLink to="/students" className={({ isActive }) => (isActive ? 'active' : '')}>
             סטודנטים
           </NavLink>
