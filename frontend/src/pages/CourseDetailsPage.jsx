@@ -127,6 +127,7 @@ export default function CourseDetailsPage() {
       )}
 
       <div className="details-actions">
+        <Link to={`/courses/${course.id}/edit`} className="btn-primary">עריכה</Link>
         <Link to="/courses" className="btn-secondary">חזרה לרשימת הקורסים</Link>
       </div>
     </div>

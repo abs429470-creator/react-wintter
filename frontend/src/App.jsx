@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage.jsx';
 import StudentsPage from './pages/StudentsPage.jsx';
 import CoursesPage from './pages/CoursesPage.jsx';
 import NotFound from './pages/NotFound.jsx';
+import CourseFormPage from './pages/CourseFormPage.jsx';
 import CourseDetailsPage from './pages/CourseDetailsPage.jsx';
 
 // הניווט של האתר: כל כתובת → הדף המתאים.
@@ -16,7 +17,9 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/students" element={<StudentsPage />} />
         <Route path="/courses" element={<CoursesPage />} />
+        <Route path="/courses/new" element={<CourseFormPage />} />
         <Route path="/courses/:id" element={<CourseDetailsPage />} />
+        <Route path="/courses/:id/edit" element={<CourseFormPage />} />
         {/* חייב להיות אחרון: תופס כל כתובת שלא הותאמה */}
         <Route path="*" element={<NotFound />} />
       </Route>
