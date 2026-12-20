@@ -74,6 +74,9 @@ export default function CourseDetailsPage() {
     );
   }
 
+  // הגנת עומק: אין להשתמש ב-course לפני שהוא קיים.
+  if (!course) return <div className="page"><Spinner /></div>;
+
   const taken = students.length;
   const free = Math.max((course.capacity ?? 0) - taken, 0);
 

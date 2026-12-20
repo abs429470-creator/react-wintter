@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import FormField from '../components/FormField.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Spinner from '../components/Spinner.jsx';
@@ -19,6 +19,7 @@ export default function CourseFormPage() {
   const [isLoading, setIsLoading] = useState(isEdit);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // במצב עריכה — טוענים את הקורס וממלאים את הטופס.
   useEffect(() => {
@@ -38,7 +39,10 @@ export default function CourseFormPage() {
           });
         }
       } catch (err) {
-        if (!cancelled) setError(err.message);
+        if (!cancelled) {
+          setError(err.message);
+          setLoadFailed(true);
+        }
       } finally {
         if (!cancelled) setIsLoading(false);
       }
@@ -61,6 +65,7 @@ export default function CourseFormPage() {
     if (!form.description.trim()) return setError('יש למלא תיאור.');
     if (!form.instructor.trim()) return setError('יש למלא שם מנחה.');
     if (!form.category.trim()) return setError('יש למלא קטגוריה.');
+    if (form.capacity.trim() === '') return setError('יש למלא קיבולת.');
     const capNum = Number(form.capacity);
     if (!Number.isInteger(capNum) || capNum < 0) return setError('קיבולת חייבת להיות מספר שלם אי-שלילי.');
 
@@ -84,6 +89,17 @@ export default function CourseFormPage() {
       setError(err.message);
       setIsSaving(false);
     }
+  }
+
+  // טעינת הקורס לעריכה נכשלה — אין טעם להציג טופס ריק.
+  if (loadFailed) {
+    return (
+      <div className="page">
+        <h2>עריכת קורס</h2>
+        <ErrorMessage message={error || 'הקורס לא נמצא.'} />
+        <Link to="/courses" className="btn-primary">חזרה לרשימת הקורסים</Link>
+      </div>
+    );
   }
 
   if (isLoading) return <div className="page"><Spinner /></div>;
