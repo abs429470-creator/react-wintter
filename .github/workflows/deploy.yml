@@ -31,7 +31,9 @@ jobs:
           cache: npm
 
       - name: Install deps
-        run: npm ci
+        # npm install ולא npm ci: ה-lockfile נוצר ב-Windows ואין בו את חבילות
+        # ה-binding של לינוקס (@rolldown / @oxlint), ש-npm ci לא יוסיף.
+        run: npm install --no-audit --no-fund
 
       - name: Build
         run: npm run build
