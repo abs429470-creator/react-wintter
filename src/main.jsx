@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router';
+import { HashRouter } from 'react-router';
 import { AuthProvider } from './auth/AuthContext.jsx';
 import App from './App.jsx';
 import './index.css';
@@ -8,10 +8,10 @@ import './index.css';
 // נקודת הכניסה: מרכיב את האתר עם שני "ספקים" — ניווט ומפתח אימות.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <AuthProvider>
         <App />
       </AuthProvider>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>,
 );
